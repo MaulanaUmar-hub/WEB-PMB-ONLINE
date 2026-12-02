@@ -12,8 +12,8 @@ return new class extends Migration
         Schema::create('kelas', function (Blueprint $table) {
             $table->id();
             $table->string('nama')->unique();
-            $table->string('keterangan')->nullable(); // contoh: jam perkuliahan
-            $table->boolean('aktif')->default(true);  // false = tidak bisa dipilih pendaftar
+            $table->string('keterangan')->nullable(); 
+            $table->boolean('aktif')->default(true);  
             $table->timestamps();
         });
 

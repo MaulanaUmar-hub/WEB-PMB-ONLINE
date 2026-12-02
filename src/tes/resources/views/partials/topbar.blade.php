@@ -19,7 +19,7 @@
 
         <div class="topbar-actions">
             <a href="/home" class="btn btn-outline">Masuk</a>
-            <a href="/daftar" class="btn btn-outline">Daftar</a>
+            <a href="/register" class="btn btn-outline">Daftar</a>
         </div>
     </div>
 </header>
