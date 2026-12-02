@@ -20,8 +20,6 @@ class CRUD_Pendaftaran extends Controller
         'Beasiswa SMA Plus & SMK Binaan Yayasan',
     ];
 
-    // value => label. Sesuaikan value dengan tipe kolom `gender` di database
-    // (cek: DESCRIBE biodata;). Kalau enum('Laki-laki','Perempuan'), ganti key-nya.
     private const GENDER = [
         'L' => 'Laki-laki',
         'P' => 'Perempuan',
@@ -37,7 +35,6 @@ class CRUD_Pendaftaran extends Controller
         'Lainnya',
     ];
 
-    // Nomor HP Indonesia: 08xx..., 628xx..., atau +628xx...
     private const REGEX_HP = '/^(\+62|62|0)8[1-9][0-9]{6,11}$/';
 
     public function __construct()
@@ -45,10 +42,7 @@ class CRUD_Pendaftaran extends Controller
         $this->middleware('auth');
     }
 
-    /**
-     * Daftar gelombang. Nanti bisa dipindah ke tabel / config.
-     * 'dibuka' => false berarti tampil tapi tidak bisa dipilih.
-     */
+
     private function gelombang(): array
     {
         return [

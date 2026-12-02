@@ -26,7 +26,12 @@
     $prodi = ['Sistem Informasi', 'Teknik Informatika', 'Teknologi Informasi', 'Ilmu Pemerintahan', 'Ilmu Komunikasi'];
 @endphp
 
-{{-- HERO --}}
+
+@if(session('error'))
+<script>
+    alert(@json(session('error')));
+</script>
+@endif
 <section class="landingpage">
     <div class="container two-col">
         <div class="hero-text">
@@ -87,7 +92,7 @@
     </div>
 </section>
 
-{{-- PROGRAM STUDI --}}
+{{--prodi--}}
 <section class="prodi" id="program-studi">
     <div class="container">
         <h2>Program Studi S1</h2>
