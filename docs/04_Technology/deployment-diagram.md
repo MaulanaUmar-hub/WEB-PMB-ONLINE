@@ -4,9 +4,9 @@
 >
 > Kait ke dokumen lain: [topologi & IP plan](topologi-final-ip-plan.md) · [runbook deploy](runbook-deploy.md) · [ADR-001](../06_Governance/adr/ADR-001-tech-stack-dan-hosting.md).
 
-![Deployment diagram PMB Online](diagram/deployment-diagram.png)
+![Deployment diagram PMB Online](Diagram/deployment-diagram.png)
 
-Sumber diagram: [`diagrams/deployment-diagram.mmd`](diagram/deployment-diagram.mmd). Ekspor gambar: `diagrams/deployment-diagram.png`.
+Sumber diagram: [`diagrams/deployment-diagram.mmd`](Diagram/deployment-diagram.mmd). Ekspor gambar: `diagrams/deployment-diagram.png`.
 
 ## Node dan artefak
 
