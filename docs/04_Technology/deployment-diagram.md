@@ -2,7 +2,7 @@
 
 > Disusun oleh: Muhammad Zaki Rayhan (Network/DevOps + QA) · Direview oleh: Rio Octara Abrialdi (Programmer) · v0.1 (draf) · 6 Desember 2026
 >
-> Kait ke dokumen lain: [topologi & IP plan](topologi-final-ip-plan.md) · [runbook deploy](runbook-deploy.md) · [ADR-001](../06_Governance/adr/ADR-001-tech-stack-dan-hosting.md).
+> Kait ke dokumen lain: [topologi & IP plan](topologi-final-ip-plan.md) · [ADR-001](../06_Governance/adr/ADR-001-tech-stack-dan-hosting.md).
 
 ![Deployment diagram PMB Online](Diagram/deployment-diagram.png)
 
