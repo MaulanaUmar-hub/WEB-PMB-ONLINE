@@ -7,8 +7,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-    {{-- Kalau pindah ke public/assets/css, cukup ganti path di bawah ini --}}
-    <link rel="stylesheet" href="{{ asset('build/assets/css/style.css') }}">
+    {{-- CSS manual, di luar public/build supaya ikut ter-commit --}}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body class="pmb-body">
 
@@ -53,12 +53,24 @@
     $bisaDaftarUlang = $bisaDaftarUlang ?? false;
     $daftarUlang     = $daftarUlang     ?? null;
 
+    // Sudah dikirim (kursi diambil atau ditolak): kartu ditutup dan menampilkan pesannya.
+    $ulangTerkirim  = $bisaDaftarUlang && $daftarUlang && $daftarUlang->terkirim == 1;
+    $ulangDisahkan  = $ulangTerkirim && $daftarUlang->confirmed == 1;
+    $mundur         = $ulangTerkirim && $daftarUlang->ambil_kursi === 'tidak';
+    $deskripsiUlang = 'Daftar ulang bila Anda diterima.';
+
     if (! $bisaDaftarUlang) {
         [$statusUlang, $labelUlang] = ['terkunci', 'Belum dibuka'];
-    } elseif ($daftarUlang && $daftarUlang->confirmed == 1) {
+    } elseif ($mundur) {
+        [$statusUlang, $labelUlang] = ['terkunci', 'Mengundurkan diri'];
+        $deskripsiUlang = 'Anda tidak mengambil kursi ini. '
+            . ($ulangDisahkan ? 'Pengunduran diri sudah dikonfirmasi panitia.' : 'Pengunduran diri sedang diperiksa panitia.');
+    } elseif ($ulangDisahkan) {
         [$statusUlang, $labelUlang] = ['selesai', 'Selesai'];
-    } elseif ($daftarUlang && $daftarUlang->terkirim == 1) {
+        $deskripsiUlang = 'Daftar ulang Anda sudah diverifikasi.';
+    } elseif ($ulangTerkirim) {
         [$statusUlang, $labelUlang] = ['menunggu', 'Menunggu verifikasi'];
+        $deskripsiUlang = 'Daftar ulang sudah dikirim dan sedang diperiksa panitia.';
     } else {
         [$statusUlang, $labelUlang] = ['aktif', 'Sudah dibuka'];
     }
@@ -66,8 +78,8 @@
     $tahapLanjut = [
         ['no' => '05', 'judul' => 'Kelulusan',    'deskripsi' => 'Lihat hasil seleksi Anda.',          'route' => 'kelulusan', 'tombol' => 'Lihat kelulusan',
          'status' => $semuaSelesai ? 'aktif' : 'terkunci', 'label' => $semuaSelesai ? 'Sudah dibuka' : 'Belum dibuka'],
-        ['no' => '06', 'judul' => 'Daftar ulang', 'deskripsi' => 'Daftar ulang bila Anda diterima.',   'route' => 'daftar.ulang', 'tombol' => 'Daftar ulang',
-         'status' => $statusUlang, 'label' => $labelUlang],
+        ['no' => '06', 'judul' => 'Daftar ulang', 'deskripsi' => $deskripsiUlang, 'route' => 'daftar.ulang', 'tombol' => 'Daftar ulang',
+         'status' => $statusUlang, 'label' => $labelUlang, 'tutup' => $ulangTerkirim],
     ];
     $semuaKartu = array_merge($tahap, $tahapLanjut);
     $tahapDitutup = ['biodata.input', 'daftar.seleksi', 'konfirmasi', 'pembayaran'];
@@ -175,7 +187,7 @@
 
             <div class="pmb-progres__grid">
                 @foreach ($semuaKartu as $t)
-                    {{-- tutup = true setelah semua selesai: tombol tampil tapi disabled (hanya tahap 01-04) --}}
+                    {{-- tutup: tombol tampil tapi disabled (tahap 01-04 setelah semua selesai, 06 setelah dikirim) --}}
                     @include('partials.stage-card', $t + ['tutup' => $semuaSelesai && in_array($t['route'], $tahapDitutup)])
                 @endforeach
             </div>
