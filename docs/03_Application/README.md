@@ -14,4 +14,7 @@
 - P14: ≥ 15 test case black-box; cek UI implementasi vs prototipe
 - P15: skenario UAT, kuesioner SUS 10 butir, laporan UAT, panduan pengguna
 
+## Versi terbaru
+- `use-case-pmb-v3.drawio` + `.png`: 13 use case, aktor Calon Mahasiswa, Admin (Staf Keuangan, Panitia PMB, BAAK), dan Pimpinan; mengikuti aplikasi (CR-06)
+
 Perbarui [matriks ketelusuran](../06_Governance/Traceability_Matrix_PMB_Online_UNH_v1.1.xlsx) setiap ada use case atau layar baru.
