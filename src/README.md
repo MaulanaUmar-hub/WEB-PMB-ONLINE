@@ -1,5 +1,7 @@
 # src — Kode Aplikasi PMB Online
 
+> Aplikasi final ada di **[ashphxia/WEB-PMB](https://github.com/ashphxia/WEB-PMB)** (Laravel + MySQL, peran pendaftar dan admin). Folder `tes/` di sini adalah purwarupa awal.
+
 **Pemilik:** Rio Octara Abrialdi (Programmer), pair dengan Bunga Olivia (Database)
 
 ## Target P13
