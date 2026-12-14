@@ -36,11 +36,7 @@
     </section>
 
     <aside class="auth-side">
-        @if (file_exists(public_path('images/poster-pmb.jpg')))
-            <img class="auth-poster" src="{{ asset('images/poster-pmb.jpg') }}" alt="Poster PMB">
-        @else
-            <div class="auth-poster">Poster PMB</div>
-        @endif
+        <img class="auth-poster" src="https://i.pinimg.com/736x/81/60/a3/8160a3d8df3b176166a0cef2b4fa70a8.jpg" alt="Poster PMB">
     </aside>
 </main>
 

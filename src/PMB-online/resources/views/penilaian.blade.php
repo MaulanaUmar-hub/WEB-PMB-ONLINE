@@ -86,7 +86,7 @@
                                 <th>Gelombang</th>
                                 <th>Ruangan</th>
                                 <th>Status</th>
-                                <th class="is-angka">Nilai (0-100)</th>
+                                <th class="is-angka">Nilai</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -114,7 +114,7 @@
                                     <td class="is-angka">
                                         <input class="pmb-input-nilai {{ $errors->has('nilai.' . $p->id) ? 'is-error' : '' }}"
                                                type="number" name="nilai[{{ $p->id }}]" value="{{ $isi }}"
-                                               min="0" max="100" step="any" placeholder="nilai"
+                                               min="0" step="any" placeholder="nilai"
                                                aria-label="Nilai peserta {{ $p->id }}">
                                     </td>
                                 </tr>

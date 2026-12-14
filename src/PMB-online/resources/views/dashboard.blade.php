@@ -59,7 +59,11 @@
     $mundur         = $ulangTerkirim && $daftarUlang->ambil_kursi === 'tidak';
     $deskripsiUlang = 'Daftar ulang bila Anda diterima.';
 
-    if (! $bisaDaftarUlang) {
+    $tidakLulus = $tidakLulus ?? false;
+
+    if ($tidakLulus) {
+        [$statusUlang, $labelUlang] = ['terkunci', 'Ditutup'];
+    } elseif (! $bisaDaftarUlang) {
         [$statusUlang, $labelUlang] = ['terkunci', 'Belum dibuka'];
     } elseif ($mundur) {
         [$statusUlang, $labelUlang] = ['terkunci', 'Mengundurkan diri'];
@@ -90,7 +94,9 @@
         : $h;
 
     // Badge di kartu info
-    if ($semuaSelesai) {
+    if ($tidakLulus) {
+        [$badgeLabel, $badgeVarian] = ['Tidak lulus', 'gagal'];
+    } elseif ($semuaSelesai) {
         [$badgeLabel, $badgeVarian] = ['Siap mengikuti ujian', 'selesai'];
     } elseif ($menunggu) {
         [$badgeLabel, $badgeVarian] = ['Menunggu verifikasi pembayaran', 'menunggu'];
@@ -138,8 +144,25 @@
             <div class="pmb-alert pmb-alert--error">{{ session('error') }}</div>
         @endif
 
-        {{-- Semua tahap sudah dikonfirmasi --}}
-        @if ($semuaSelesai)
+        {{-- Daftar ulang sudah diverifikasi admin: resmi diterima --}}
+        @if ($daftarUlang && $daftarUlang->confirmed == 1)
+            <div class="pmb-alert pmb-alert--sukses">
+                <span class="pmb-alert__judul">Anda sudah diterima sebagai mahasiswa UNH</span>
+                <p>Identitas yang dapat Anda gunakan untuk login pada
+                    <a href="https://siakad.unh.ac.id" target="_blank" rel="noopener">siakad.unh.ac.id</a>:</p>
+                <p>
+                    Nama : NIM (diberikan oleh UNH)<br>
+                    Password : ABCDEFGH
+                </p>
+                <p>Segera masuk ke siakad dan perbarui identitas Anda!</p>
+                <p>Selamat belajar dan meraih pendidikan tinggi.</p>
+            </div>
+        @elseif ($tidakLulus)
+            <div class="pmb-alert pmb-alert--error">
+                <span class="pmb-alert__judul">Anda tidak lulus seleksi</span>
+                Anda belum diterima di program studi mana pun, sehingga daftar ulang ditutup.
+            </div>
+        @elseif ($semuaSelesai)
             <div class="pmb-alert pmb-alert--sukses">
                 <span class="pmb-alert__judul">Selamat mengikuti ujian</span>
                 Seluruh data dan pembayaran Anda sudah dikonfirmasi. Semua tahap pendaftaran kini ditutup.

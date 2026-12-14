@@ -15,12 +15,13 @@
 @include('partials.topbar')
 
 @php
-    // 0 = belum ditentukan, selain itu = kode_prodi tempat diterima (dibandingkan sebagai teks)
-    $sudahDiterima = fn ($p) => (string) $p->kelulusan !== '0';
+    // 0 = belum ditentukan, 'Tidak Lulus', atau kode_prodi tempat diterima
+    $sudahDiterima = fn ($p) => $p->isDiterima();
+    $sudahGagal    = fn ($p) => $p->kelulusan === \App\Models\data_pendaftar::TIDAK_LULUS;
 
     $totalPeserta    = $pendaftar->count();
     $totalDiterima   = $pendaftar->filter($sudahDiterima)->count();
-    $belumDitentukan = $totalPeserta - $totalDiterima;
+    $belumDitentukan = $totalPeserta - $totalDiterima - $pendaftar->filter($sudahGagal)->count();
     $belumDinilai    = $pendaftar->reject($sudahDiterima)->filter(fn ($p) => (float) $p->nilai <= 0)->count();
 
     $totalKuota = (int) $prodi->sum('kuota');
@@ -39,7 +40,7 @@
             </div>
 
             <form action="{{ route('store.prodi') }}" method="POST"
-                  onsubmit="return confirm('Jalankan seleksi kelulusan sekarang? Peserta yang sudah diterima tidak diproses ulang.');">
+                  onsubmit="return confirm('Jalankan seleksi kelulusan sekarang? Peserta yang sudah dinilai tetapi tidak diterima akan ditetapkan Tidak Lulus. Hasil tidak bisa diulang.');">
                 @csrf
                 <button class="pmb-tombol" type="submit" @disabled($belumDitentukan === 0)>Jalankan seleksi</button>
             </form>
@@ -137,6 +138,8 @@
                                             <span class="pmb-badge pmb-badge--selesai">Diterima</span>
                                         @elseif ($sudahDiterima($p))
                                             <span class="pmb-badge pmb-badge--terkunci">Diterima di {{ $p->kelulusan }}</span>
+                                        @elseif ($sudahGagal($p))
+                                            <span class="pmb-badge pmb-badge--gagal">Tidak Lulus</span>
                                         @elseif (! $dinilai)
                                             <span class="pmb-badge pmb-badge--terkunci">Belum dinilai</span>
                                         @elseif ($gagal)
