@@ -43,18 +43,14 @@ Status berkas: ✅ = draf selesai di repo (tetap perlu review PR dan bukti eksek
 -  ✅ [ADR-001](../06_Governance/adr/ADR-001-tech-stack-dan-hosting.md): tech stack dan hosting (menunggu `[isi Rio]`, `[isi Bunga]`, dan persetujuan CEO)
 
 ## PR sebelum P15
--  ⬜ [`tco-12-bulan.md`](tco-12-bulan.md): estimasi biaya infrastruktur 12 bulan
+-  ✅ [`tco-12-bulan.md`](tco-12-bulan.md): estimasi biaya infrastruktur 12 bulan
 
 ## P15 (Gate 3)
--  ⬜ `runbook-deploy.md` §8–§10: deploy demo (URL/LAN) dan HTTPS
--  ⬜ [`backup-dan-pemulihan.md`](backup-dan-pemulihan.md) + `config/`: backup terjadwal dan prosedur restore
+-  ✅ `runbook-deploy.md` §8–§10: deploy demo (URL/LAN) dan HTTPS
+-  ✅ [`backup-dan-pemulihan.md`](backup-dan-pemulihan.md) + `config/`: backup terjadwal dan prosedur restore
 
 ## Sebelum P16
--  ⬜ [`checklist-kesiapan-demo.md`](checklist-kesiapan-demo.md): internet cadangan, akun demo, data demo, video cadangan
-
-## Folder `config/`
-Skrip dan templat yang dirujuk runbook: `provision-baseline.sh`, `nginx-pmb.conf.template`, `pmb-app.service.template`, `backup.sh`, `restore.sh`, `backup.env.example`, `pmb-backup.service`, `pmb-backup.timer`. Rahasia asli (`backup.env`, `app.env`, kunci GPG) **tidak boleh** di-commit.
->>>>>>> 8f5792a5bc8e01461a2309c7f7030b9f5a5696b8
+-  ✅ [`checklist-kesiapan-demo.md`](checklist-kesiapan-demo.md): internet cadangan, akun demo, data demo, video cadangan
 
 ## Folder `Diagram/`
 Sumber Mermaid (`.mmd`) dan ekspor gambar (`.png`) disimpan bersama sesuai [Definition of Done](../06_Governance/definition-of-done.md).
