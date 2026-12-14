@@ -91,7 +91,7 @@ body {
 .auth-footer { margin: 32px 0 0; font-size: 11px; color: #555; }
 
 .auth-side { display: flex; justify-content: center; align-items: flex-start; padding: 48px 32px; background: #695c8f; }
-.auth-poster { width: 100%; max-width: 420px; aspect-ratio: 3 / 4.4; object-fit: cover; }
+.auth-poster { width: 100%; max-width: 420px; aspect-ratio: 3 / 4.4; object-fit: cover; border-radius: 15px; }
 div.auth-poster { display: grid; place-items: center; background: #3f2e4b; color: #fff; font-size: 28px; }
 
 @media (max-width: 800px) {

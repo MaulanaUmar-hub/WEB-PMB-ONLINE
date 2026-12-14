@@ -28,11 +28,15 @@
                 {{-- Menu sesuai role --}}
                 @if ($user->role === 'admin')
                     <a class="pmb-topbar__link {{ request()->routeIs('dashboard.admin') ? 'is-active' : '' }}"
-                       href="{{ route('dashboard.admin') }}">Dashboard admin</a>
+                       href="{{ route('dashboard.admin') }}">Verifikasi Pembayaran</a>
                     <a class="pmb-topbar__link {{ request()->routeIs('dashboard.penilaian') ? 'is-active' : '' }}"
-                       href="{{ route('dashboard.penilaian') }}">Dashboard penilaian</a>
+                       href="{{ route('dashboard.penilaian') }}">Penilaian</a>
                     <a class="pmb-topbar__link {{ request()->routeIs('konfirmasi.prodi') ? 'is-active' : '' }}"
                        href="{{ route('konfirmasi.prodi') }}">Penentuan prodi</a>
+                    <a class="pmb-topbar__link {{ request()->routeIs('admin.daftar.ulang') ? 'is-active' : '' }}"
+                       href="{{ route('admin.daftar.ulang') }}">Daftar Ulang</a>
+                    <a class="pmb-topbar__link {{ request()->routeIs('admin.siakad') ? 'is-active' : '' }}"
+                       href="{{ route('admin.siakad') }}">Export</a>
                 @elseif ($user->role === 'pendaftar')
                     <a class="pmb-topbar__link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}"
                        href="{{ route('dashboard') }}">Dashboard</a>

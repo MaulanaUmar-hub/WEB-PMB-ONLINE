@@ -64,6 +64,13 @@
                 <p class="pmb-hasil__sub">Pendaftaran Anda belum dinilai. Silakan cek kembali nanti.</p>
             </div>
 
+        @elseif ($status === 'tidak_lulus')
+            <div class="pmb-hasil pmb-hasil--gagal">
+                <span class="pmb-hasil__badge">TIDAK LULUS</span>
+                <h2 class="pmb-hasil__judul">Anda tidak lulus seleksi</h2>
+                <p class="pmb-hasil__sub">Anda belum diterima di program studi mana pun. Terima kasih sudah mendaftar.</p>
+            </div>
+
         @else
             <div class="pmb-hasil">
                 <span class="pmb-hasil__badge">DITERIMA</span>
@@ -95,7 +102,7 @@
                             <td>Pilihan {{ $p['urut'] }}</td>
                             <td>{{ $p['prodi']->kode_prodi ?? $p['kode'] }} - {{ $p['prodi']->nama_prodi ?? '-' }}</td>
                             <td>
-                                @if ($status !== 'diterima')
+                                @if ($status === 'belum_dinilai')
                                     <span class="pmb-badge pmb-badge--menunggu">Belum dinilai</span>
                                 @elseif ($lulus)
                                     <span class="pmb-badge pmb-badge--selesai">Diterima</span>
@@ -110,7 +117,7 @@
             </div>
         @endif
 
-        @if ($status === 'diterima' && $pendaftar->nilai)
+        @if ($status !== 'belum_dinilai' && $pendaftar->nilai)
             <div class="pmb-notice">Nilai Anda: <strong>{{ $pendaftar->nilai }}</strong></div>
         @endif
 
