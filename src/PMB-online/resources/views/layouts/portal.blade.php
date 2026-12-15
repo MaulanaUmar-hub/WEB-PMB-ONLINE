@@ -33,8 +33,7 @@
         }
         .brand { display: flex; align-items: center; gap: 12px; }
         .logo {
-            width: 44px; height: 44px; border-radius: 50%; background: var(--panel);
-            display: grid; place-items: center; font-size: 9px; font-weight: 700; color: var(--muted);
+            width: 44px; height: 44px; object-fit: contain;
         }
         .brand-name { font-size: 12px; font-weight: 700; letter-spacing: .02em; }
         .brand-sub { font-size: 12px; color: var(--muted); }
@@ -199,7 +198,7 @@
 
 <header class="topbar">
     <div class="brand">
-        <div class="logo">LOGO</div>
+        <img class="logo" src="{{ asset('img/logo-unh.png') }}" alt="Logo Universitas Nurdin Hamzah">
         <div>
             <div class="brand-name">UNIVERSITAS NURDIN HAMZAH</div>
             <div class="brand-sub">Portal pendaftar</div>

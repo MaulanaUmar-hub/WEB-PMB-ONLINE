@@ -4,8 +4,7 @@
     Halaman yang memanggilnya harus sudah memuat style.css.
 --}}
 @php
-    // Ganti kalau logo sudah diunduh ke public, misal asset('assets/img/logo-unh.png')
-    $logoUrl = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/UNH_Jmb.jpg/250px-UNH_Jmb.jpg?utm_source=id.wikipedia.org&utm_campaign=parser&utm_content=thumbnail';
+    $logoUrl = asset('img/logo-unh.png');
 
     $user    = auth()->user();
     $isAdmin = $user && $user->role === 'admin';
