@@ -1,0 +1,14 @@
+@include('partials.topbar')
+<table>
+<th>id</th>
+<th>nilai</th>
+@foreach ($pendaftar as $p)
+<tr>
+<td>{{$p->id}}</td>
+<td>{{$p->nilai}}</td>
+</tr>
+@endforeach
+</table>
+<form action="{{route('store.prodi')}}" method="post">
+    <button type="submit">FINISH HIM</button>
+</form>
