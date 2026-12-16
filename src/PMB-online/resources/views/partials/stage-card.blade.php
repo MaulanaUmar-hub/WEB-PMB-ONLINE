@@ -4,8 +4,7 @@
     $status (selesai | aktif | menunggu | terkunci)
     $label  (opsional) teks badge pengganti, misal "Segera hadir"
     $route  boleh null untuk tahap yang belum punya halaman
-    $tutup  (opsional) true = tombol tampil nonaktif (tahap 01-04 setelah semua selesai,
-              daftar ulang setelah dikirim; pesannya lewat $deskripsi)
+    $tutup  (opsional) true = semua tombol tampil nonaktif (setelah semua tahap selesai)
 --}}
 @php
     $label = $label ?? ([

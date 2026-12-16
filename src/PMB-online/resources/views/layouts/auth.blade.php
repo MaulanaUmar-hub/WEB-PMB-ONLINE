@@ -14,7 +14,7 @@
 <header class="auth-header">
     <div class="auth-header__inner">
         <a class="auth-header__brand" href="{{ route('landing') }}">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/UNH_Jmb.jpg/250px-UNH_Jmb.jpg" alt="Logo Universitas Nurdin Hamzah">
+            <img src="{{ asset('img/logo-unh.png') }}" alt="Logo Universitas Nurdin Hamzah">
             <span>Universitas Nurdin Hamzah<br>PMB UNH</span>
         </a>
         <nav class="auth-header__nav">
@@ -36,7 +36,7 @@
     </section>
 
     <aside class="auth-side">
-        <img class="auth-poster" src="https://i.pinimg.com/736x/81/60/a3/8160a3d8df3b176166a0cef2b4fa70a8.jpg" alt="Poster PMB">
+        <img class="auth-poster" src="{{ asset('img/auth-poster.jpg') }}" alt="Poster PMB">
     </aside>
 </main>
 
