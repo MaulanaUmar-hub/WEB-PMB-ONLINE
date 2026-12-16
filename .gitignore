@@ -32,3 +32,6 @@ storage/uploads/*
 taste-skill/
 _to_delete/
 ~$*
+
+# Jawaban SUS asli berisi nama responden; yang di-commit hanya jawaban-sus-anonim.xlsx
+docs/07_Evidence/SUS/Jawaban Kuesioner SUS*.xlsx
